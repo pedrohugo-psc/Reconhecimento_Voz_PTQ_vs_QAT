@@ -1,9 +1,64 @@
 \section{Resultados e Discussão}
 
-% TODO: Apresentar as tabelas comparativas, graficos de convergencia, matrizes de confusao e analise critica.
-
 \subsection{Desempenho Comparativo em 8, 4 e 2 Bits}
-% Comparacao consolidada entre Baseline FP32, PTQ (Min-Max e MSE), QAT Padrao, QAT LSQ, QAT LSQ+ e QAT LSQ+ Hibrido em W8A8 (4x), W4A4 (8x) e W2A2 (16x).
+
+Primeiramente, verificou-se a consistência da reprodução em PyTorch frente aos resultados originais obtidos no Edge Impulse~\cite{carlos2025}. O \textit{baseline} FP32 em PyTorch alcançou 91,27\% de acurácia no conjunto de teste isolado (252~amostras), com \textit{Loss} de 0,4191, ROC~AUC de 0,9893 e \textit{F1-Score} ponderado de 0,9131. Esse desempenho é compatível com o relatado em Carlos~\cite{carlos2025} no Edge Impulse (89,0\% em FP32 e 88,6\% em INT8 na validação, e 91,05\% em INT8 no teste), validando a fidelidade da reprodução. Os resultados consolidados de todas as técnicas avaliadas são apresentados na Tabela~\ref{tab:resultados} e ilustrados na Figura~\ref{fig:acuracia_loss}.
+
+\begin{table*}[t]
+\centering
+\caption{Desempenho comparativo no conjunto de teste isolado (252 amostras). Em negrito, o melhor resultado em cada largura de bits.}
+\label{tab:resultados}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Modelo} & \textbf{Comp.} & \textbf{Acc (\%)} & \textbf{$\Delta$ FP32} & \textbf{$\Delta$ PTQ-MSE} & \textbf{Loss} & \textbf{AUC} & \textbf{F1-W} \\
+\midrule
+\textbf{Baseline FP32} & $1\times$ & 91,27 & 0,00 & --- & 0,4191 & 0,9893 & 0,9131 \\
+\midrule
+PTQ W8A8 (\textit{Min-Max}) & $4\times$ & 91,27 & +0,00 pp & +0,40 pp & 0,4183 & 0,9894 & 0,9128 \\
+PTQ W8A8 (MSE) & $4\times$ & 90,87 & $-0{,}40$ pp & 0,00 pp & 0,4162 & 0,9896 & 0,9090 \\
+\textbf{QAT Padrão W8A8} & $4\times$ & \textbf{91,67} & \textbf{+0,40 pp} & \textbf{+0,79 pp} & 0,4507 & 0,9884 & \textbf{0,9173} \\
+QAT LSQ W8A8 & $4\times$ & 91,27 & +0,00 pp & +0,40 pp & 0,4580 & 0,9876 & 0,9130 \\
+QAT LSQ+ W8A8 & $4\times$ & 90,48 & $-0{,}79$ pp & $-0{,}40$ pp & 0,4450 & 0,9883 & 0,9048 \\
+QAT LSQ+ Híb. W8A8 & $4\times$ & 90,48 & $-0{,}79$ pp & $-0{,}40$ pp & 0,4556 & 0,9885 & 0,9052 \\
+\midrule
+PTQ W4A4 (\textit{Min-Max}) & $8\times$ & 86,90 & $-4{,}37$ pp & $-2{,}38$ pp & 0,6890 & 0,9811 & 0,8693 \\
+PTQ W4A4 (MSE) & $8\times$ & 89,29 & $-1{,}98$ pp & 0,00 pp & 0,4882 & 0,9868 & 0,8929 \\
+QAT Padrão W4A4 & $8\times$ & 89,68 & $-1{,}59$ pp & +0,40 pp & 0,4421 & 0,9890 & 0,8966 \\
+\textbf{QAT LSQ W4A4} & $8\times$ & \textbf{90,87} & \textbf{$-0{,}40$ pp} & \textbf{+1,59 pp} & 0,5068 & 0,9869 & \textbf{0,9094} \\
+QAT LSQ+ W4A4 & $8\times$ & 90,08 & $-1{,}19$ pp & +0,79 pp & 0,5133 & 0,9851 & 0,9007 \\
+QAT LSQ+ Híb. W4A4 & $8\times$ & 88,49 & $-2{,}78$ pp & $-0{,}79$ pp & 0,4764 & 0,9862 & 0,8861 \\
+\midrule
+PTQ W2A2 (\textit{Min-Max}) & $16\times$ & 19,05 & $-72{,}22$ pp & $-60{,}32$ pp & 11,5572 & 0,6021 & 0,1343 \\
+PTQ W2A2 (MSE) & $16\times$ & 79,37 & $-11{,}90$ pp & 0,00 pp & 0,8546 & 0,9577 & 0,7955 \\
+QAT Padrão W2A2 & $16\times$ & 85,32 & $-5{,}95$ pp & +5,95 pp & 0,5197 & 0,9765 & 0,8540 \\
+\textbf{QAT LSQ W2A2} & $16\times$ & \textbf{86,51} & \textbf{$-4{,}76$ pp} & \textbf{+7,14 pp} & \textbf{0,4037} & \textbf{0,9816} & \textbf{0,8663} \\
+QAT LSQ+ W2A2 & $16\times$ & 83,33 & $-7{,}94$ pp & +3,97 pp & 0,4992 & 0,9736 & 0,8353 \\
+QAT LSQ+ Híb. W2A2 & $16\times$ & 85,32 & $-5{,}95$ pp & +5,95 pp & 0,4703 & 0,9765 & 0,8528 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{acuracia_loss.png}
+\caption{Comparação global de acurácia e \textit{Cross-Entropy Loss} no conjunto de teste isolado para as precisões W8A8, W4A4 e W2A2.}
+\label{fig:acuracia_loss}
+\end{figure*}
+
+Observa-se na Tabela~\ref{tab:resultados} que, em 8~bits (W8A8, compressão de $4\times$), o PTQ já preserva o desempenho do modelo original, assim o PTQ \textit{Min-Max} igualou exatamente o \textit{baseline} FP32 (91,27\%), enquanto o melhor resultado foi obtido pelo QAT Padrão com 91,67\%, ganho de $+0{,}40$~p.p., equivalente a uma amostra adicional, confirmando que o ajuste fino dos pesos traz benefício discreto nesse regime. Ao reduzir a precisão para 4~bits (W4A4, $8\times$) e 2~bits (W2A2, $16\times$), entretanto, o QAT LSQ destacou-se como a melhor abordagem global. Em W4A4 alcançou 90,87\%, sendo apenas $-0{,}40$~p.p. abaixo do FP32 e $+1{,}59$~p.p. acima do PTQ MSE, e em W2A2 atingiu 86,51\% com $+7{,}14$~p.p. sobre o PTQ MSE tendo a menor função de perda de todo o experimento de 0,4037. A inclusão do passo de quantização $s$ no aprendizado mostrou-se decisiva por conta do formato da distribuição dos coeficientes MFCC normalizados, conforme mostrado na Figura~\ref{fig:dist_mfcc}. Apesar dos extremos assimétricos de $-6{,}362$ a $+5{,}051$, a maioria dos valores concentra-se de forma quase simétrica em torno de zero. Por outro lado, o pior desempenho ocorreu no PTQ W2A2 (\textit{Min-Max}), que colapsou para 19,05\% de acurácia e função de perda de 11,5572, pois a definição do passo a partir dos valores extremos sem retreinamento alargou excessivamente os degraus sobre apenas quatro níveis discretos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{distribuicao_mfcc.png}
+\caption{Distribuição dos coeficientes MFCC normalizados no conjunto de treinamento, evidenciando concentração quase simétrica em torno de zero e caudas assimétricas.}
+\label{fig:dist_mfcc}
+\end{figure}
+
 
 \subsection{Análise de Otimização e Comportamento do LSQ+ Híbrido}
-% Analise do desvio de ponto zero (zero-point drift) pos-ReLU no LSQ+ e efeito da projecao beta = 0 em a1/a2 mantendo beta treinavel na entrada MFCC.
+
+Como o uso da função de ativação ReLU restringe suas saídas ao intervalo não negativo entre $0$ e $+\infty$, o deslocamento irrestrito de $\beta$ no LSQ+ pode violar a representação exata do zero. Nos experimentos em W2A2, a inicialização irrestrita via MSE produziu $\beta_{\text{init}} = +0{,}1867$ em \texttt{a1} e $\beta_{\text{init}} = +0{,}2149$ em \texttt{a2}, deslocando o limite inferior $q_{\min}$ para fora da origem e inserindo um viés positivo sobre neurônios inativos, o que reduziu a acurácia para 83,33\%. Para investigar esse efeito, avaliou-se o LSQ+ Híbrido projetando a restrição ativa $\beta = 0$ nas ativações pós-ReLU e mantendo livres os pesos, o fator de escala $s$ e o parâmetro $\beta$ apenas na entrada MFCC. Em 8~bits, o resultado permaneceu idêntico ao do LSQ+ em 90,48\%, pois os valores de $\beta$ nessas camadas já eram próximos de zero. Em 4~bits, o LSQ+ irrestrito obteve melhor generalização no teste com 90,08\% frente a 88,49\% do Híbrido. Contudo, na resolução extrema de 2~bits, a imposição da restrição $\beta = 0$ recuperou $+1{,}99$~p.p. sobre o LSQ+ irrestrito, elevando a acurácia para 85,32\% e igualando o QAT Padrão como o segundo melhor resultado, o que evidencia a relevância da abordagem restrita em precisões sub-8-bit severas.
+
+Ainda assim, o QAT LSQ puro manteve o melhor resultado em 4 e 2~bits, atingindo 86,51\% em W2A2. Esse desempenho superior decorre de dois ajustes aprendidos na grade de quatro níveis. Primeiro, o LSQ reduziu o passo de quantização $s$ nas camadas internas para até $0{,}56\times$ do valor inicial em \texttt{wfc} e $0{,}61\times$ em \texttt{a2}, aproximando os níveis discretos para aumentar a resolução na faixa central onde se concentra a maioria dos pesos e ativações. Segundo, como os coeficientes MFCC normalizados se agrupam em torno de zero conforme a Figura~\ref{fig:dist_mfcc}, a grade simétrica do LSQ preserva o nível exato em $0{,}00$ na entrada \texttt{in}, enquanto o deslocamento $\beta$ mantido na entrada pelo LSQ+ e pelo LSQ+ Híbrido afasta os quatro degraus para valores não nulos como $-0{,}60$ e $+0{,}35$, introduzindo erro justamente na região de maior densidade espectral.
+
+
