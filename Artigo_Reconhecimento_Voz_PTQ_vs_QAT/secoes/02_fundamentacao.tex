@@ -64,9 +64,9 @@ busca numérica, como a busca em grade (\textit{grid search})~\cite{nagel2021}.
 
 \subsection{Quantization-Aware Training (QAT): STE, LSQ e LSQ+}
 
-A técnica de PTQ, por não envolver o retreinamento da rede, apresenta bom desempenho em quantizações de 8~bits; todavia, ao reduzir a precisão para 4 ou 2~bits, sua acurácia tende a
+A técnica de PTQ, por não envolver o retreinamento da rede, apresenta bom desempenho em quantizações de 8~bits. Todavia, ao reduzir a precisão para 4 ou 2~bits, sua acurácia tende a
 cair acentuadamente~\cite{bhalgat2020,nagel2021}. Para esses casos, emprega-se o \textit{Quantization-Aware Training} (QAT), no qual pesos e ativações são quantizados de forma      
-simulada (\textit{fake quantization}) durante o treinamento: na passagem \textit{forward}, os valores em ponto flutuante são projetados para os níveis discretos correspondentes       
+simulada (\textit{fake quantization}) durante o treinamento, na passagem \textit{forward}, os valores em ponto flutuante são projetados para os níveis discretos correspondentes       
 ($\hat{x}$), enquanto todos os cálculos e a etapa de \textit{backward} permanecem em ponto flutuante~\cite{nagel2021,pereira2023}. Dessa forma, os pesos são ajustados levando em 
 consideração o erro de quantização inserido na função de perda, tornando o modelo mais resiliente e permitindo encontrar melhores soluções que o PTQ~\cite{nagel2021,pereira2023}.
 
@@ -87,7 +87,7 @@ Inicialmente, no QAT convencional, apenas os pesos e as ativações da rede eram
 estatísticas, como \textit{Min-Max}. Contudo, as abordagens posteriores passaram a empregar o STE para otimizar também os parâmetros da quantização, $s$ e $\beta$, durante o           
 treinamento~\cite{bhalgat2020,nagel2021}.
 
-Para otimizar o fator de escala $s$ tanto nos pesos quanto nas ativações, surgiu o \textit{Learned Step Size Quantization} (LSQ), que adota a quantização simétrica ($\beta = 0$)      
+Para otimizar o fator de escala $s$ tanto nos pesos quanto nas ativações, surgiu o LSQ, que adota a quantização simétrica ($\beta = 0$)      
 definida em~\eqref{eq:quant_sim_q} e~\eqref{eq:quant_sim_dq}, porém tratando $s$ como um parâmetro treinável~\cite{bhalgat2020}. Dessa forma, durante o \textit{backpropagation}, o    
 gradiente do quantizador em relação ao passo $s$ também é calculado via STE~\cite{bhalgat2020,nagel2021}:                                                                              
 \begin{equation}                                                                                                                                                                       
@@ -102,7 +102,7 @@ p, & \text{se } x > q_{\max}.
 Todavia, por adotar quantização simétrica, o LSQ perde eficiência quando os valores, especialmente ativações ou entradas, possuem distribuição assimétrica em torno de zero. Caso escolha um intervalo de quantização sem sinal, descartam-se os valores negativos, por outro lado escolher um intervalo com sinal divide os níveis igualmente entre os lados negativo e positivo,
 desperdiçando resolução~\cite{bhalgat2020}. 
 
-Para superar essa limitação, foi proposto o \textit{Learned Step Size Quantization Plus} (LSQ+), que adota a quantização assimétrica definida em~\eqref{eq:quant_assim_q}
+Para superar essa limitação, foi proposto o LSQ+, que adota a quantização assimétrica definida em~\eqref{eq:quant_assim_q}
 e~\eqref{eq:quant_assim_dq}. Nesse método, além de treinar os pesos e o fator de escala $s$, ajusta-se também o parâmetro de deslocamento $\beta$ para lidar com distribuições         
 assimétricas~\cite{bhalgat2020}. Com a inclusão de $\beta$, os gradientes em relação a $s$ e $\beta$ são obtidos via STE da seguinte forma~\cite{bhalgat2020}:
 \begin{equation}
