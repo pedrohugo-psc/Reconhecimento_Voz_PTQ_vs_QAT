@@ -14,26 +14,26 @@ Primeiramente, verificou-se a consistência da reprodução em PyTorch frente ao
 \midrule
 \textbf{Baseline FP32} & $1\times$ & 91,27 & 0,00 & --- & 0,4191 & 0,9893 & 0,9131 \\
 \midrule
-PTQ W8A8 (\textit{Min-Max}) & $4\times$ & 91,27 & +0,00 pp & +0,40 pp & 0,4183 & 0,9894 & 0,9128 \\
-PTQ W8A8 (MSE) & $4\times$ & 90,87 & $-0{,}40$ pp & 0,00 pp & 0,4162 & 0,9896 & 0,9090 \\
-\textbf{QAT Padrão W8A8} & $4\times$ & \textbf{91,67} & \textbf{+0,40 pp} & \textbf{+0,79 pp} & 0,4507 & 0,9884 & \textbf{0,9173} \\
-QAT LSQ W8A8 & $4\times$ & 91,27 & +0,00 pp & +0,40 pp & 0,4580 & 0,9876 & 0,9130 \\
-QAT LSQ+ W8A8 & $4\times$ & 90,48 & $-0{,}79$ pp & $-0{,}40$ pp & 0,4450 & 0,9883 & 0,9048 \\
-QAT LSQ+ Híb. W8A8 & $4\times$ & 90,48 & $-0{,}79$ pp & $-0{,}40$ pp & 0,4556 & 0,9885 & 0,9052 \\
+PTQ W8A8 (\textit{Min-Max}) & $4\times$ & 91,27 & +0,00 p.p. & +0,40 p.p. & 0,4183 & 0,9894 & 0,9128 \\
+PTQ W8A8 (MSE) & $4\times$ & 90,87 & $-0{,}40$ p.p. & 0,00 p.p. & 0,4162 & 0,9896 & 0,9090 \\
+\textbf{QAT Padrão W8A8} & $4\times$ & \textbf{91,67} & \textbf{+0,40 p.p.} & \textbf{+0,79 p.p.} & 0,4507 & 0,9884 & \textbf{0,9173} \\
+QAT LSQ W8A8 & $4\times$ & 91,27 & +0,00 p.p. & +0,40 p.p. & 0,4580 & 0,9876 & 0,9130 \\
+QAT LSQ+ W8A8 & $4\times$ & 90,48 & $-0{,}79$ p.p. & $-0{,}40$ p.p. & 0,4450 & 0,9883 & 0,9048 \\
+QAT LSQ+ Híb. W8A8 & $4\times$ & 90,48 & $-0{,}79$ p.p. & $-0{,}40$ p.p. & 0,4556 & 0,9885 & 0,9052 \\
 \midrule
-PTQ W4A4 (\textit{Min-Max}) & $8\times$ & 86,90 & $-4{,}37$ pp & $-2{,}38$ pp & 0,6890 & 0,9811 & 0,8693 \\
-PTQ W4A4 (MSE) & $8\times$ & 89,29 & $-1{,}98$ pp & 0,00 pp & 0,4882 & 0,9868 & 0,8929 \\
-QAT Padrão W4A4 & $8\times$ & 89,68 & $-1{,}59$ pp & +0,40 pp & 0,4421 & 0,9890 & 0,8966 \\
-\textbf{QAT LSQ W4A4} & $8\times$ & \textbf{90,87} & \textbf{$-0{,}40$ pp} & \textbf{+1,59 pp} & 0,5068 & 0,9869 & \textbf{0,9094} \\
-QAT LSQ+ W4A4 & $8\times$ & 90,08 & $-1{,}19$ pp & +0,79 pp & 0,5133 & 0,9851 & 0,9007 \\
-QAT LSQ+ Híb. W4A4 & $8\times$ & 88,49 & $-2{,}78$ pp & $-0{,}79$ pp & 0,4764 & 0,9862 & 0,8861 \\
+PTQ W4A4 (\textit{Min-Max}) & $8\times$ & 86,90 & $-4{,}37$ p.p. & $-2{,}38$ p.p. & 0,6890 & 0,9811 & 0,8693 \\
+PTQ W4A4 (MSE) & $8\times$ & 89,29 & $-1{,}98$ p.p. & 0,00 p.p. & 0,4882 & 0,9868 & 0,8929 \\
+QAT Padrão W4A4 & $8\times$ & 89,68 & $-1{,}59$ p.p. & +0,40 p.p. & 0,4421 & 0,9890 & 0,8966 \\
+\textbf{QAT LSQ W4A4} & $8\times$ & \textbf{90,87} & \textbf{$-0{,}40$ p.p.} & \textbf{+1,59 p.p.} & 0,5068 & 0,9869 & \textbf{0,9094} \\
+QAT LSQ+ W4A4 & $8\times$ & 90,08 & $-1{,}19$ p.p. & +0,79 p.p. & 0,5133 & 0,9851 & 0,9007 \\
+QAT LSQ+ Híb. W4A4 & $8\times$ & 88,49 & $-2{,}78$ p.p. & $-0{,}79$ p.p. & 0,4764 & 0,9862 & 0,8861 \\
 \midrule
-PTQ W2A2 (\textit{Min-Max}) & $16\times$ & 19,05 & $-72{,}22$ pp & $-60{,}32$ pp & 11,5572 & 0,6021 & 0,1343 \\
-PTQ W2A2 (MSE) & $16\times$ & 79,37 & $-11{,}90$ pp & 0,00 pp & 0,8546 & 0,9577 & 0,7955 \\
-QAT Padrão W2A2 & $16\times$ & 85,32 & $-5{,}95$ pp & +5,95 pp & 0,5197 & 0,9765 & 0,8540 \\
-\textbf{QAT LSQ W2A2} & $16\times$ & \textbf{86,51} & \textbf{$-4{,}76$ pp} & \textbf{+7,14 pp} & \textbf{0,4037} & \textbf{0,9816} & \textbf{0,8663} \\
-QAT LSQ+ W2A2 & $16\times$ & 83,33 & $-7{,}94$ pp & +3,97 pp & 0,4992 & 0,9736 & 0,8353 \\
-QAT LSQ+ Híb. W2A2 & $16\times$ & 85,32 & $-5{,}95$ pp & +5,95 pp & 0,4703 & 0,9765 & 0,8528 \\
+PTQ W2A2 (\textit{Min-Max}) & $16\times$ & 19,05 & $-72{,}22$ p.p. & $-60{,}32$ p.p. & 11,5572 & 0,6021 & 0,1343 \\
+PTQ W2A2 (MSE) & $16\times$ & 79,37 & $-11{,}90$ p.p. & 0,00 p.p. & 0,8546 & 0,9577 & 0,7955 \\
+QAT Padrão W2A2 & $16\times$ & 85,32 & $-5{,}95$ p.p. & +5,95 p.p. & 0,5197 & 0,9765 & 0,8540 \\
+\textbf{QAT LSQ W2A2} & $16\times$ & \textbf{86,51} & \textbf{$-4{,}76$ p.p.} & \textbf{+7,14 p.p.} & \textbf{0,4037} & \textbf{0,9816} & \textbf{0,8663} \\
+QAT LSQ+ W2A2 & $16\times$ & 83,33 & $-7{,}94$ p.p. & +3,97 p.p. & 0,4992 & 0,9736 & 0,8353 \\
+QAT LSQ+ Híb. W2A2 & $16\times$ & 85,32 & $-5{,}95$ p.p. & +5,95 p.p. & 0,4703 & 0,9765 & 0,8528 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -57,7 +57,7 @@ Observa-se na Tabela~\ref{tab:resultados} que, em 8~bits (W8A8, compressão de $
 
 \subsection{Análise de Otimização e Comportamento do LSQ+ Híbrido}
 
-Como o uso da função de ativação ReLU restringe suas saídas ao intervalo não negativo entre $0$ e $+\infty$, o ajuste irrestrito do fator de deslocamento $\beta$ no LSQ+ pode violar a representação exata do zero. Nos experimentos em W2A2, a inicialização irrestrita via MSE produziu $\beta_{\text{init}} = +0{,}1867$ em \texttt{a1} e $\beta_{\text{init}} = +0{,}2149$ em \texttt{a2}, deslocando o limite inferior $q_{\min}$ para fora da origem e inserindo um viés positivo sobre neurônios inativos, o que reduziu a acurácia para 83,33\%. Para investigar esse efeito, avaliou-se o LSQ+ Híbrido projetando a restrição ativa $\beta = 0$ nas ativações pós-ReLU e mantendo livres os pesos, o fator de escala $s$ e o fator de deslocamento $\beta$ apenas na entrada MFCC. Em 8~bits, o resultado permaneceu idêntico ao do LSQ+ em 90,48\%, pois os valores de $\beta$ nessas camadas já eram próximos de zero. Em 4~bits, o LSQ+ irrestrito obteve melhor generalização no teste com 90,08\% frente a 88,49\% do Híbrido. Contudo, na resolução extrema de 2~bits, a imposição da restrição $\beta = 0$ recuperou $+1{,}99$~p.p. sobre o LSQ+ irrestrito, elevando a acurácia para 85,32\% e igualando o QAT Padrão como o segundo melhor resultado, o que evidencia a relevância da abordagem restrita em precisões sub-8-bit severas.
+Como o uso da função de ativação ReLU restringe suas saídas ao intervalo não negativo entre $0$ e $+\infty$, o ajuste irrestrito do fator de deslocamento $\beta$ no LSQ+ pode violar a representação exata do zero. Nos experimentos em W2A2, a inicialização irrestrita via MSE produziu $\beta_{\text{init}} = +0{,}1867$ em \texttt{a1} e $\beta_{\text{init}} = +0{,}2149$ em \texttt{a2}, deslocando o limite inferior $q_{\min}$ para fora da origem e inserindo um viés positivo sobre neurônios inativos, o que reduziu a acurácia para 83,33\%. Para investigar esse efeito, avaliou-se o LSQ+ Híbrido projetando a restrição ativa $\beta = 0$ nas ativações pós-ReLU e mantendo livres os pesos, o fator de escala $s$ e o fator de deslocamento $\beta$ apenas na entrada MFCC. Em 8~bits, o resultado permaneceu idêntico ao do LSQ+ em 90,48\%, pois os valores de $\beta$ nessas camadas já eram próximos de zero. Em 4~bits, o LSQ+ irrestrito obteve melhor generalização no teste com 90,08\% frente a 88,49\% do Híbrido. Contudo, na resolução extrema de 2~bits, a imposição da restrição $\beta = 0$ recuperou $+1{,}99$~p.p. sobre o LSQ+ irrestrito, elevando a acurácia para 85,32\% e igualando o QAT Padrão como o segundo melhor resultado, o que evidencia a relevância da abordagem restrita em precisões \textit{sub-8-bit} severas.
 
 Ainda assim, o QAT LSQ puro manteve o melhor desempenho em 4 e 2~bits, atingindo 90,87\% e 86,51\% respectivamente. Na quantização severa de 2~bits, na qual há apenas quatro níveis discretos disponíveis, o ajuste exclusivo do fator de escala $s$ sobre uma grade simétrica já é suficiente para concentrar resolução na região central onde se acumulam os pesos e as ativações. Como os coeficientes MFCC normalizados também se distribuem em torno de zero conforme a Figura~\ref{fig:dist_mfcc}, manter o fator de deslocamento $\beta$ livre na entrada acaba afastando a grade da origem sem trazer ganho adicional de precisão, o que explica a leve vantagem do LSQ sobre o LSQ+ Híbrido.
 

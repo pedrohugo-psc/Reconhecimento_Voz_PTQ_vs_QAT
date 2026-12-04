@@ -35,7 +35,7 @@ Janela de normalização CMVN & 101~quadros \\
 \end{table}
 
 Ao final do pré-processamento, cada áudio gera uma matriz de entrada de dimensões $(13, 50)$, correspondendo a 13~coeficientes ao longo de 50~quadros temporais. No conjunto de
-treinamento, os valores normalizados apresentaram média $-0{,}000$, desvio padrão $0{,}999$ e extremos assimétricos entre $-6{,}362$ e $+5{,}051$.
+treinamento, os valores normalizados apresentaram média $0{,}000$, desvio padrão $0{,}999$ e extremos assimétricos entre $-6{,}362$ e $+5{,}051$.
 
 \subsection{Arquitetura da Rede Neural (1D-CNN)}
 
@@ -71,11 +71,12 @@ Entrada MFCC & $(13, 50)$ & --- \\
 \end{figure}
 
 Para avaliar as estratégias de quantização, a quantização simulada foi inserida em seis pontos da rede: na entrada MFCC (\texttt{in}), nos pesos das camadas convolucionais e da camada
-densa (\texttt{w1}, \texttt{w2} e \texttt{wfc}) e nas ativações pós-ReLU (\texttt{a1} e \texttt{a2}), conforme ilustrado na Figura~\ref{fig:arquitetura}. A entrada \texttt{in} utiliza
-representação com sinal e simétrica ($\beta = 0$) no PTQ, QAT Padrão e LSQ, passando para representação sem sinal com $\beta$ treinável no LSQ+ e no LSQ+ Híbrido. Os pesos    
-(\texttt{w1}, \texttt{w2} e \texttt{wfc}) mantêm quantização com sinal e simétrica ($\beta = 0$) em todas as técnicas. Já as ativações pós-ReLU (\texttt{a1} e \texttt{a2}) adotam 
-representação sem sinal em todos os métodos, mantendo $\beta = 0$ no PTQ, QAT Padrão, LSQ e LSQ+ Híbrido, e com $\beta$ treinável apenas no LSQ+ padrão. Os vieses (\textit{biases}) 
-das camadas permanecem em ponto flutuante (FP32)~\cite{nagel2021}.
+densa (\texttt{w1}, \texttt{w2} e \texttt{wfc}) e nas ativações pós-ReLU (\texttt{a1} e \texttt{a2}), conforme ilustrado na Figura~\ref{fig:arquitetura}. Em cada um desses seis pontos,
+aplica-se um único fator de escala $s$, mantido fixo após a calibração no PTQ e no QAT Padrão e otimizado durante o treinamento no LSQ, no LSQ+ e no LSQ+ Híbrido. Quanto ao intervalo
+inteiro e ao fator de deslocamento $\beta$, a entrada \texttt{in} utiliza representação com sinal e simétrica ($\beta = 0$) no PTQ, QAT Padrão e LSQ, passando para representação sem
+sinal com $\beta$ treinável no LSQ+ e no LSQ+ Híbrido. Os pesos (\texttt{w1}, \texttt{w2} e \texttt{wfc}) mantêm quantização com sinal e simétrica ($\beta = 0$) em todas as técnicas. Já
+as ativações pós-ReLU (\texttt{a1} e \texttt{a2}) adotam representação sem sinal em todos os métodos, mantendo $\beta = 0$ no PTQ, QAT Padrão, LSQ e LSQ+ Híbrido, e com $\beta$
+treinável apenas no LSQ+ padrão. Os vieses (\textit{biases}) das camadas permanecem em ponto flutuante (FP32)~\cite{nagel2021}.
 
 \subsection{Configuração Experimental e Avaliação}
 
@@ -85,4 +86,4 @@ Em seguida, aplicou-se inicialmente o PTQ com os pesos congelados, calibrando os
 
 Para as variantes de QAT, realizou-se um \textit{fine-tuning} de 100~épocas a partir do \textit{baseline} FP32 (\texttt{seed}~$= 42$, lotes de 32~amostras, otimizador \texttt{Adam} com taxa de aprendizado inicial de $10^{-3}$ e decaimento cosseno \texttt{CosineAnnealingLR} até $\eta_{\min} = 10^{-5}$~\cite{lin2023}), salvando-se o melhor modelo pela acurácia de validação. No QAT Padrão, os fatores de escala são inicializados via MSE e mantidos fixos. No QAT LSQ, o fator de escala $s$ parte da inicialização MSE e torna-se treinável com fator de escalonamento de gradiente $g = 1/\sqrt{N \cdot p}$ (em que $N$ é o número de elementos quantizados e $p$ é o limite inteiro positivo), empregado para equilibrar a magnitude das atualizações de $s$ com a dos pesos~\cite{esser2020}. Já no QAT LSQ+ e no LSQ+ Híbrido, os fatores de escala e de deslocamento iniciais $(s_{\text{init}},\, \beta_{\text{init}})$ são determinados conjuntamente via minimização do MSE por diferenciação automática (\textit{autograd}, 80~iterações com \texttt{Adam} e taxa de aprendizado de $0{,}05$), mantendo o fator de deslocamento $\beta$ treinável em \texttt{in}, \texttt{a1} e \texttt{a2} no LSQ+ e projetado em $\beta = 0$ nas ativações \texttt{a1} e \texttt{a2} no LSQ+ Híbrido~\cite{bhalgat2020}.
 
-Por fim, todos os modelos foram avaliados sobre o conjunto de teste isolado (252~amostras), extraindo-se a acurácia, a \textit{Cross-Entropy Loss}, o ROC~AUC multiclasse e o \textit{F1-Score} ponderado, além da matriz de confusão e do \textit{F1-Score} por classe para análise detalhada de erros entre os seis métodos~\cite{carlos2025}.
+Por fim, todos os modelos foram avaliados sobre o conjunto de teste isolado (252~amostras), extraindo-se a acurácia, a \textit{Cross-Entropy Loss}, o ROC~AUC multiclasse e o \textit{F1-Score} ponderado~\cite{carlos2025}.
