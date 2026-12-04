@@ -23,9 +23,9 @@
 % Diretorio padrao de figuras
 \graphicspath{{figuras/}}
 
-% Caso queira os rotulos em portugues, descomente as linhas abaixo:
-% \renewcommand{\abstractname}{Resumo}
-% \renewcommand{\IEEEkeywordsname}{Palavras-chave}
+% Rotulos em portugues
+\renewcommand{\abstractname}{Resumo}
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
 
 \begin{document}
 
@@ -43,8 +43,7 @@ pedrohugo.psc@gmail.com}
 \maketitle
 
 \begin{abstract}
-% TODO: Redigir o resumo final apos concluir os resultados e conclusoes (nao usar simbolos, notas de rodape ou formulas matematicas no abstract).
-Este artigo apresenta uma comparação sistemática entre as técnicas \textit{Post-Training Quantization} (PTQ) e \textit{Quantization-Aware Training} (QAT), incluindo precisões \textit{sub-8-bit} (4 e 2 bits), aplicadas ao reconhecimento de palavras-chave (\textit{keyword spotting}). Tomando como referência o \textit{pipeline} embarcado no ESP32-S3 via Edge Impulse, o modelo 1D-CNN com entrada MFCC é reproduzido em PyTorch sob quantização simulada para isolar o efeito das estratégias PTQ (\textit{Min-Max} e MSE) e QAT (Padrão, LSQ, LSQ+ e LSQ+ Híbrido).
+Este artigo apresenta uma comparação sistemática entre as técnicas \textit{Post-Training Quantization} (PTQ) e \textit{Quantization-Aware Training} (QAT), incluindo precisões \textit{sub-8-bit} de 4 e 2~bits, aplicadas ao reconhecimento de palavras-chave (\textit{keyword spotting}). Tomando como referência o \textit{pipeline} embarcado no ESP32-S3 via Edge Impulse, o modelo 1D-CNN com entrada MFCC é reproduzido em PyTorch sob quantização simulada para isolar o efeito das estratégias PTQ (\textit{Min-Max} e MSE) e QAT (Padrão, LSQ, LSQ+ e LSQ+ Híbrido). No conjunto de teste isolado de 252~amostras, o \textit{baseline} FP32 atingiu 91,27\% de acurácia. Em 8~bits, o PTQ já preservou o desempenho original e o QAT Padrão alcançou o maior resultado geral com 91,67\%. Em precisões \textit{sub-8-bit}, o QAT LSQ liderou em 4~bits com 90,87\% e em 2~bits com 86,51\%, enquanto o PTQ \textit{Min-Max} colapsou para 19,05\% em 2~bits e o LSQ+ Híbrido recuperou a acurácia para 85,32\% ao restringir o fator de deslocamento nulo nas ativações ReLU.
 \end{abstract}
 
 \begin{IEEEkeywords}

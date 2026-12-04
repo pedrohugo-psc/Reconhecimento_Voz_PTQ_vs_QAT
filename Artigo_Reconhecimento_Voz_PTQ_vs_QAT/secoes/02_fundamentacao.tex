@@ -6,7 +6,7 @@ execute essas operações com maior eficiência~\cite{nagel2021}.
 
 \subsection{Quantização Linear Uniforme}
 
-Nesse contexto, os métodos de quantização podem ser categorizados em não-lineares e lineares. Embora a abordagem não-linear apresente bons resultados em baixas larguras de bits, ela
+Nesse contexto, os métodos de quantização podem ser categorizados em não lineares e lineares. Embora a abordagem não linear apresente bons resultados em baixas larguras de bits, ela
 exige conversões adicionais para mapear os valores quantizados, como o uso de uma tabela de consulta (\textit{look-up table}). Por isso, adota-se geralmente a quantização linear, por
 dispensar essas etapas extras e ser mais adequada à implementação em \textit{hardware}. Essa abordagem subdivide-se em quantização simétrica e assimétrica~\cite{lin2023}.
 
@@ -34,7 +34,7 @@ adequadamente os intervalos de quantização de cada ponto da rede~\cite{nagel20
 
 A definição do intervalo de quantização consiste em estabelecer os limiares reais de saturação, $q_{\min}$ e $q_{\max}$, que determinam o fator de escala $s$:
 \begin{equation}
-s = \frac{q_{\max} - q_{\min}}{p - n},
+s = \frac{q_{\max} - q_{\min}}{p - n}.
 \label{eq:escala_s}
 \end{equation}
 Essa escolha busca equilibrar o erro de saturação e o erro de arredondamento, idealmente visando minimizar o impacto sobre a função de perda da tarefa. Entretanto,
@@ -122,7 +122,7 @@ p, & \text{se } x > q_{\max},
 \end{cases}
 \label{eq:grad_lsqplus_beta}
 \end{equation}
-Em ambos os casos, o STE é empregado para aproximar $\partial \bar{x}/\partial s$ e $\partial \bar{x}/\partial \beta$. Já para os pesos, mantém-se a quantização simétrica ($\beta =
+Em ambos os casos, o STE é empregado para aproximar $\partial \hat{x}/\partial s$ e $\partial \hat{x}/\partial \beta$. Já para os pesos, mantém-se a quantização simétrica ($\beta =
 0$), pois observa-se que eles costumam se distribuir simetricamente em torno de zero. Com isso, a quantização assimétrica das ativações não gera custo computacional adicional na
 inferência, uma vez que o fator de deslocamento pode ser pré-calculado e incorporado ao viés (\textit{bias}) da camada. Por fim, para reduzir a sensibilidade à
 inicialização e o impacto de \textit{outliers} em baixas precisões, os fatores iniciais $(s_{\text{init}},\, \beta_{\text{init}})$ são determinados pela minimização do
@@ -133,7 +133,7 @@ MSE~\cite{bhalgat2020}.
 Ao utilizar a função de ativação \textit{Rectified Linear Unit} (ReLU), os valores de saída tornam-se positivos ou nulos, pois todas as entradas negativas são mapeadas
 para zero. Como no LSQ+ a inicialização por MSE e a atualização via STE operam de forma irrestrita sobre $s$ e $\beta$, o otimizador pode deslocar $\beta$ para fora da origem a fim de
 reduzir o erro médio no restante do intervalo. Consequentemente, com $n = 0$, o limite inferior real $q_{\min} = \beta$ deixa de coincidir com zero~\cite{bhalgat2020}. Desse modo, o
-valor real $0$ passa a ser representado com erro após a quantização, injetando um viés constante nos neurônios inativos~\cite{nagel2021} e criando um acoplamento mal-condicionado
+valor real $0$ passa a ser representado com erro após a quantização, injetando um viés constante nos neurônios inativos~\cite{nagel2021} e criando um acoplamento mal condicionado
 entre $s$ e $\beta$ durante o treinamento~\cite{antoniou2007,souza2026}.
 
 Para evitar esse erro na ativação ReLU, pode-se formular o LSQ+ como um problema de otimização com restrições, garantindo que o fator de deslocamento não viole a região viável,
