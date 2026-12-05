@@ -15,7 +15,18 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Dataset (caso seja copiado ou baixado localmente para testes)
+# Pastas auxiliares e artefatos locais (manter apenas os entregaveis no Git)
 command_voice_tcc-export/
-command_voice_tcc-export.zip
 _dataset_zip/
+Imagens/
+baseline_fp32.pth
+UofT_Slide_Template/
+UofT_Slide_Template.zip
+
+# Artigo LaTeX: versionar apenas o PDF final
+Artigo_Reconhecimento_Voz_PTQ_vs_QAT/*
+!Artigo_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf
+
+# Slides Beamer: versionar apenas o PDF final
+Slides_Reconhecimento_Voz_PTQ_vs_QAT/*
+!Slides_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf

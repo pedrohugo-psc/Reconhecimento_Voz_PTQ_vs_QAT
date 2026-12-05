@@ -6,7 +6,7 @@
 - **Disciplina:** Otimização (`PPGEE0016`) — `2026.2`
 - **Professor:** Prof. Dr. Edmar Egidio Purcino de Souza
 - **Aluno:** Pedro Hugo Passos da Silva Carlos
-- **Avaliação:** Avaliação II — Trabalho Computacional
+- **Avaliação:** Avaliação 2a — Trabalho Final
 
 ---
 
@@ -44,10 +44,22 @@ Este repositório apresenta uma comparação sistemática entre as técnicas *Po
 
 ## Estrutura do Repositório
 
-- `Reconhecimento_Voz_PTQ_vs_QAT.ipynb` — Notebook completo espelhando o artigo, com pré-processamento MFCC, treinamento FP32, PTQ (*Min-Max* e MSE), QAT Padrão, QAT LSQ, QAT LSQ+, QAT LSQ+ Híbrido, curvas de convergência e síntese comparativa.
-- `Artigo_Reconhecimento_Voz_PTQ_vs_QAT/` — Código-fonte LaTeX (padrão IEEE) e PDF compilado do artigo.
-- `baseline_fp32.pth` — Pesos salvos do melhor *checkpoint* do modelo FP32.
-- `requirements.txt` — Dependências Python para execução local em CPU.
+- `README.md` — Documentação do projeto, resultados consolidados e instruções de reprodutibilidade.
+- `Reconhecimento_Voz_PTQ_vs_QAT.ipynb` — Notebook completo com extração MFCC/CMVN, treinamento FP32, PTQ (*Min-Max* e MSE), QAT Padrão, QAT LSQ, QAT LSQ+, QAT LSQ+ Híbrido, curvas de convergência e tabelas comparativas.
+- `command_voice_tcc-export.zip` — Conjunto de dados completo (1.302 áudios `.wav` em 16 kHz divididos em `training/` e `testing/`).
+- `Artigo_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf` — Artigo científico completo no padrão IEEE (duas colunas).
+- `Slides_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf` — Apresentação oral em PDF (20 slides).
+- `requirements.txt` — Dependências Python necessárias para execução local dos experimentos.
+
+---
+
+## Requerimentos Computacionais e Ambiente de Execução
+
+Todos os experimentos foram projetados para execução leve e determinística (`seed = 42`), **sem necessidade de GPU dedicada**:
+
+- **Hardware utilizado na validação:** CPU Intel Core i7-13650HX (executa em qualquer CPU x86_64/ARM moderna ou no ambiente gratuito do Google Colab), com consumo inferior a **2 GB de RAM** e menos de **150 MB de espaço em disco** após descompactação do conjunto de dados.
+- **Software:** Python `3.12` (compatível com Python `3.10+`), PyTorch (CPU), `torchaudio`, `torchcodec`, `soundfile`, `numpy`, `matplotlib`, `scikit-learn`, `jupyter` e `gdown` (listados em `requirements.txt`).
+- **Tempo estimado:** execução completa do notebook (extração MFCC + treino FP32 de 300 épocas + calibrações PTQ + 12 execuções QAT de 100 épocas) em cerca de **2 a 5 minutos** em CPU.
 
 ---
 
@@ -55,15 +67,24 @@ Este repositório apresenta uma comparação sistemática entre as técnicas *Po
 
 ### 1. Localmente
 ```bash
+git clone https://github.com/pedrohugo-psc/Reconhecimento_Voz_PTQ_vs_QAT.git
+cd Reconhecimento_Voz_PTQ_vs_QAT
+
+# Descompactar o conjunto de dados incluído no repositório
+unzip command_voice_tcc-export.zip -d command_voice_tcc-export
+
+# Criar ambiente virtual e instalar dependências
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
+# Abrir e executar o notebook
+jupyter notebook Reconhecimento_Voz_PTQ_vs_QAT.ipynb
 ```
-Coloque a pasta do conjunto de dados `command_voice_tcc-export` (contendo `training/` e `testing/`) na raiz do repositório ou na pasta pai (`../command_voice_tcc-export`) e execute o notebook `Reconhecimento_Voz_PTQ_vs_QAT.ipynb`.
 
 ### 2. No Google Colab
 1. Abra diretamente pelo botão **Open in Colab** no topo deste README (ou em **Arquivo → Abrir notebook → GitHub → `pedrohugo-psc/Reconhecimento_Voz_PTQ_vs_QAT`**).
-2. Execute as células normalmente: quando o conjunto de dados não é encontrado localmente, a primeira célula de código baixa e descompacta automaticamente o arquivo `.zip` público do Google Drive ([command_voice_tcc-export.zip](https://drive.google.com/file/d/1_GRemewQVpQWeaE-NlpXi78GE6IGiJPR/view?usp=sharing)) e garante o suporte do `torchaudio` no ambiente Colab.
+2. Execute todas as células na ordem: caso o conjunto de dados não esteja presente localmente, a primeira célula baixa e descompacta automaticamente o arquivo [command_voice_tcc-export.zip](https://drive.google.com/file/d/1_GRemewQVpQWeaE-NlpXi78GE6IGiJPR/view?usp=sharing) do Google Drive e configura o suporte do `torchaudio`.
 
 ---
 
