@@ -25,8 +25,8 @@ UofT_Slide_Template.zip
 
 # Artigo LaTeX: versionar apenas o PDF final
 Artigo_Reconhecimento_Voz_PTQ_vs_QAT/*
-!Artigo_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf
+!Artigo_Reconhecimento_Voz_PTQ_vs_QAT/Artigo_Reconhecimento_Voz_PTQ_vs_QAT.pdf
 
 # Slides Beamer: versionar apenas o PDF final
 Slides_Reconhecimento_Voz_PTQ_vs_QAT/*
-!Slides_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf
+!Slides_Reconhecimento_Voz_PTQ_vs_QAT/Slides_Reconhecimento_Voz_PTQ_vs_QAT.pdf
