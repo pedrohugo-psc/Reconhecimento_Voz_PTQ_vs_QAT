@@ -48,7 +48,7 @@ Este repositório apresenta uma comparação sistemática entre as técnicas *Po
 - `Reconhecimento_Voz_PTQ_vs_QAT.ipynb` — Notebook completo com extração MFCC/CMVN, treinamento FP32, PTQ (*Min-Max* e MSE), QAT Padrão, QAT LSQ, QAT LSQ+, QAT LSQ+ Híbrido, curvas de convergência e tabelas comparativas.
 - `command_voice_tcc-export.zip` — Conjunto de dados completo (1.302 áudios `.wav` em 16 kHz divididos em `training/` e `testing/`).
 - `Artigo_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf` — Artigo científico completo no padrão IEEE (duas colunas).
-- `Slides_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf` — Apresentação oral em PDF (20 slides).
+- `Slides_Reconhecimento_Voz_PTQ_vs_QAT/main.pdf` — Apresentação oral em PDF (21 slides).
 - `requirements.txt` — Dependências Python necessárias para execução local dos experimentos.
 
 ---
